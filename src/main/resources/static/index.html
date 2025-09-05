@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bank App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      margin-top: 40px;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      max-width: 900px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #134B70;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 25px;
+      color: #201E43;
+    }
+
+    #box{
+        display: flex;
+        gap: 12px;
+    }
+
+    form {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #508C9B;
+    }
+
+    input {
+      padding: 8px 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px;
+      background: #134B70;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #201E43;
+    }
+
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💳 Banco App</h1>
+
+    <div id="box">
+            <div>
+        <h2>Consultar saldo</h2>
+        <form method="get" action="/balance">
+        <label>Nº de cuenta</label>
+        <input type="text" name="account" placeholder="Ej: 123" required />
+        <button type="submit">Consultar</button>
+        </form>
+    </div>
+    <div>
+        <h2>Depositar</h2>
+        <form method="post" action="/deposit">
+        <label>Nº de cuenta</label>
+        <input type="text" name="account" placeholder="Ej: 123" required />
+        <label>Monto</label>
+        <input type="number" step="0.01" name="amount" placeholder="Ej: 100.50" required />
+        <button type="submit">Depositar</button>
+        </form>
+    </div>
+    <div>
+        <h2>Retirar</h2>
+        <form method="post" action="/withdraw">
+        <label>Nº de cuenta</label>
+        <input type="text" name="account" placeholder="Ej: 123" required />
+        <label>Monto</label>
+        <input type="number" step="0.01" name="amount" placeholder="Ej: 50.00" required />
+        <button type="submit">Retirar</button>
+        </form>
+    </div>
+    </div>
+
+    <div class="footer">
+      Proyecto demo con Spring Boot ⚡ · Arquitectura Hexagonal 🧩
+    </div>
+  </div>
+</body>
+</html>
